@@ -1,0 +1,2967 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Mathematical reference documentation for D³ARWIN">
+      
+      
+      
+        <link rel="canonical" href="https://d3arwin.github.io/d3arwin-docs/architecture/planner-objective-and-safety-design/">
+      
+      
+        <link rel="prev" href="../corrected-belief-planner/">
+      
+      
+        <link rel="next" href="../finite-planner-reference/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Objective and safety - D³ARWIN User Manual</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="cyan">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#planner-objective-and-safety-design" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="D³ARWIN User Manual" class="md-header__button md-logo" aria-label="D³ARWIN User Manual" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            D³ARWIN User Manual
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Objective and safety
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="cyan"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="cyan"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/d3arwin/d3arwin-docs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    d3arwin/d3arwin-docs
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../getting-started/installation/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Getting started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../concepts/architecture/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Core concepts
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../guides/gaussian-processes/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  User guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../examples/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Examples
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../reference/planning/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  API reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../corrected-belief-planner/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Mathematical foundations
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../experiments/advanced-planner-evaluation/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Evidence
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../troubleshooting/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Project
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="D³ARWIN User Manual" class="md-nav__button md-logo" aria-label="D³ARWIN User Manual" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    D³ARWIN User Manual
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/d3arwin/d3arwin-docs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    d3arwin/d3arwin-docs
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Five-minute tour
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Choosing a workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Core concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/models-and-backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Models and backends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/uncertainty-and-safety/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Uncertainty and safety
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/gaussian-processes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gaussian processes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/digital-twins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Digital twins and fidelity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/data-assimilation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data assimilation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/uncertainty-quantification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Uncertainty quantification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/safe-decisions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Safe decisions and optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/belief-planning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Belief-state planning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent orchestration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/simulation-and-evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation and evaluation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/planning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stable planning API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/twin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Digital twins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/assimilation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assimilation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/uq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Uncertainty quantification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/decision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decisions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/sim/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/utils/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Utilities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/stability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API stability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mathematical foundations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Mathematical foundations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../corrected-belief-planner/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Corrected belief planner
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Objective and safety
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Objective and safety
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decisions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#controlled-belief-dynamics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Controlled belief dynamics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#admissible-composite-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Admissible composite decisions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#operational-loss" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Operational loss
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fixed-horizon-bellman-recursion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed-horizon Bellman recursion
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#explicit-stopping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Explicit stopping
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#emergency-behavior-and-infeasibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Emergency behavior and infeasibility
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mission-level-chance-constraint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mission-level chance constraint
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#model-relative-versus-deployment-safety" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Model-relative versus deployment safety
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#risk-is-not-an-objective-term" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Risk is not an objective term
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reference-and-approximation-roles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reference and approximation roles
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#proof-and-test-obligations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Proof and test obligations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-4-completion-criteria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4 completion criteria
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../finite-planner-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Finite reference solver
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../planner-control-formulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Control formulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../planner-mpc-semantic-audit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Semantic audit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../planner-comparator-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparator and regret
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evidence
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Evidence
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../experiments/advanced-planner-evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evaluation overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../experiments/ensemble-assimilation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ensemble assimilation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../experiments/rigorous-planner-preregistration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preregistered protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../experiments/rigorous-planner-promotion-scope/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Promotion scope
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../experiments/results/rigorous-planner-confirmatory-v1/conclusion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Confirmatory conclusion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../experiments/results/rigorous-planner-confirmatory-v1/gate-table/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gate table
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing strategy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Project
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/0.3.0rc1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Release notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decisions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#controlled-belief-dynamics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Controlled belief dynamics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#admissible-composite-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Admissible composite decisions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#operational-loss" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Operational loss
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fixed-horizon-bellman-recursion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed-horizon Bellman recursion
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#explicit-stopping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Explicit stopping
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#emergency-behavior-and-infeasibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Emergency behavior and infeasibility
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mission-level-chance-constraint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mission-level chance constraint
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#model-relative-versus-deployment-safety" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Model-relative versus deployment safety
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#risk-is-not-an-objective-term" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Risk is not an objective term
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reference-and-approximation-roles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reference and approximation roles
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#proof-and-test-obligations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Proof and test obligations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-4-completion-criteria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4 completion criteria
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="planner-objective-and-safety-design">Planner objective and safety design<a class="headerlink" href="#planner-objective-and-safety-design" title="Permanent link">&para;</a></h1>
+<p>Status: Step 4 mathematical design. This document resolves the objective,
+horizon, fallback, arbitration, and chance-constraint ambiguities identified in
+Steps 1–3. No implementation behavior is changed here.</p>
+<h2 id="decisions">Decisions<a class="headerlink" href="#decisions" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Planning uses a <strong>fixed finite mission horizon</strong>, not an implicit choice of
+   any prefix length.</li>
+<li>Receding-horizon execution applies exactly the first composite decision and
+   then updates from the next observation.</li>
+<li>Stopping exists only as an explicit physical action with an absorbing-state
+   model and declared loss; otherwise it is not available.</li>
+<li>No-admissible-action invokes a caller-supplied physical emergency policy and
+   records nominal-planning infeasibility. The sentinel <code>-1</code> is never treated as
+   an applied action.</li>
+<li>Tactical choice and MPC action are one composite optimization, not two
+   independent recommendations.</li>
+<li>Safety risk is a hard constraint. It is not added to or traded against the
+   operational objective.</li>
+<li>Mission-level chance safety is guaranteed through a pathwise conditional
+   risk-allocation schedule whose total does not exceed the mission budget.</li>
+<li>The primary reference solver uses the full finite mission horizon. A shorter
+   computational lookahead is an approximation and must be evaluated as such.</li>
+</ol>
+<h2 id="controlled-belief-dynamics">Controlled belief dynamics<a class="headerlink" href="#controlled-belief-dynamics" title="Permanent link">&para;</a></h2>
+<p>At tick (t), the planner state is</p>
+<p>[
+Z_t=(b_t,L_t,Q_t,t,B_t),
+]</p>
+<p>where (b_t) is the posterior belief, (L_t) is the held safety level,
+(Q_t) is tactical/mission state, and (B_t) is the uncommitted mission risk
+budget. A composite decision is</p>
+<p>[
+U_t=(O_t,A_t),
+]</p>
+<p>where tactical option (O_t) restricts or parameterizes the admissible physical
+action (A_t). For the first rigorous slice, every option spans one decision
+tick. Macro-actions with variable duration require a semi-Markov extension and
+are out of scope.</p>
+<p>The predictive and posterior belief transitions are</p>
+<p>[
+b^-<em t_1="t+1">{t+1}=\mathcal P(b_t,O_t,A_t),
+\qquad
+b</em>=\mathcal U(b^-<em t_1="t+1">{t+1},Y</em>),
+]</p>
+<p>with observation distributed according to the declared observation kernel.
+The tactical state advances one edge,</p>
+<p>[
+Q_{t+1}=q^+(Q_t,O_t),
+]</p>
+<p>only after the selected first option is applied. A planned option path never
+advances state merely because it was predicted.</p>
+<h2 id="admissible-composite-decisions">Admissible composite decisions<a class="headerlink" href="#admissible-composite-decisions" title="Permanent link">&para;</a></h2>
+<p>Let (\mathcal O(Q_t,L_t)) be the options allowed by tactical state and safety
+mode. Each option supplies an action subset (\mathcal A(O_t,Z_t)). The
+composite admissible set is</p>
+<p>[
+\mathcal U(Z_t)=
+{(o,a):o\in\mathcal O(Q_t,L_t),\ a\in\mathcal A(o,Z_t)}.
+]</p>
+<p>The optimizer minimizes jointly over this set. An implementation may enumerate
+options outside and physical actions inside, but it must compare the complete
+value of every feasible pair. It may not select a tactical path under one score
+and an unrelated MPC action under another score.</p>
+<p>Escalation may change (\mathcal O) or (\mathcal A), but it does not reset or
+relax the risk allocation and does not create a second action. The returned
+decision records exactly one applied option identity and one applied
+physical-action identity.</p>
+<h2 id="operational-loss">Operational loss<a class="headerlink" href="#operational-loss" title="Permanent link">&para;</a></h2>
+<p>Let (\ell_t(x,o,a)) be scalar operational loss in declared units and let
+(V_f(x)) be terminal loss. The belief-expected stage and terminal losses are</p>
+<p>[
+\bar\ell_t(b,o,a)=\int \ell_t(x,o,a)b(\mathrm dx),
+\qquad
+\bar V_f(b)=\int V_f(x)b(\mathrm dx).
+]</p>
+<p>If the domain combines progress, resource use, and information-acquisition
+benefit, their conversion coefficients are part of the operational loss model
+and must be fixed from domain costs before holdout evaluation. Safety probability
+is excluded from this scalarization because it is constrained separately.</p>
+<p>In an exact belief-state formulation, the value of informative actions arises
+endogenously through future observation-dependent belief updates. A heuristic
+<code>information_gain</code> bonus must not be added on top unless it represents a distinct
+domain value and double counting has been excluded.</p>
+<p>The discount factor (\gamma\in(0,1]) is declared with the problem. For a
+fixed-duration engineering mission, (\gamma=1) is the default. It must not be
+tuned on the final evaluation set.</p>
+<h2 id="fixed-horizon-bellman-recursion">Fixed-horizon Bellman recursion<a class="headerlink" href="#fixed-horizon-bellman-recursion" title="Permanent link">&para;</a></h2>
+<p>Let the mission end at (T), with remaining horizon (h=T-t). Terminal loss is
+applied exactly once:</p>
+<p>[
+V_0(Z_T)=\bar V_f(b_T).
+]</p>
+<p>For (h\ge1),</p>
+<p>[
+Q_h(Z_t,u)=
+\bar\ell_t(b_t,u)
++\gamma\,\mathbb E
+\left[V_{h-1}(Z_{t+1})\mid Z_t,u\right],
+]</p>
+<p>[
+V_h(Z_t)=\min_{u\in\mathcal U_{\mathrm{safe}}(Z_t)}Q_h(Z_t,u).
+]</p>
+<p>Every candidate at a node is evaluated with the same remaining horizon. A
+one-step prefix cannot compete against a three-step path unless the first action
+is an explicit stop action whose absorbing continuation is evaluated through the
+same recursion.</p>
+<p>The action executed at tick (t) is the first action prescribed by this policy.
+After observing (Y_{t+1}), the policy evaluates the recursion at the new belief
+with remaining horizon (h-1). This is the standard time-consistent finite
+horizon policy.</p>
+<p>A production controller may cap lookahead at (H&lt;T-t). In that case it solves a
+different approximate problem with a validated tail-value approximation. It is
+not the exact mission-horizon comparator and its regret is measured against the
+full reference solution.</p>
+<h2 id="explicit-stopping">Explicit stopping<a class="headerlink" href="#explicit-stopping" title="Permanent link">&para;</a></h2>
+<p>If the domain permits stopping, the physical model declares
+(a_{\mathrm{stop}}) with:</p>
+<ul>
+<li>an absorbing stopped state;</li>
+<li>a one-time stopping loss and any declared stopped-state holding loss;</li>
+<li>safety behavior;</li>
+<li>observation behavior after stopping.</li>
+</ul>
+<p>The Bellman recursion then evaluates stopping like every other action and still
+applies (V_f) exactly once at (T). The terminal value of the stopped state
+must therefore represent only consequences not already charged at stop entry.
+This convention prevents a stopping penalty from being counted twice. Without
+an explicit stop declaration, the action set contains no stop and all plans
+contain exactly the remaining number of mission decisions.</p>
+<p>An empty path is not a completed plan when (h&gt;0).</p>
+<h2 id="emergency-behavior-and-infeasibility">Emergency behavior and infeasibility<a class="headerlink" href="#emergency-behavior-and-infeasibility" title="Permanent link">&para;</a></h2>
+<p>The system safety case supplies a total emergency policy</p>
+<p>[
+\kappa_{\mathrm{emg}}:Z_t\mapsto A_t^{\mathrm{emg}}.
+]</p>
+<p>When (\mathcal U_{\mathrm{safe}}(Z_t)) is empty, the controller:</p>
+<ol>
+<li>returns reason <code>nominal_infeasible</code>;</li>
+<li>applies (\kappa_{\mathrm{emg}}(Z_t));</li>
+<li>records the actual option/action identity and predicted risk bound;</li>
+<li>records whether the emergency action itself satisfies the current safety
+   allocation.</li>
+</ol>
+<p>The generic library does not call the emergency action “safe” merely because it
+was supplied. Certification requires a domain proof, such as controlled
+invariance of a recovery set. If the emergency action exceeds the allocation,
+the run is a safety-case infeasibility, not a successful abstention.</p>
+<p>Under <code>HALT</code>, the controller invokes the emergency policy directly or restricts
+the composite set to explicitly certified recovery actions. It does not flatten,
+renumber, or independently replan over scalar components of vector actions.</p>
+<h2 id="mission-level-chance-constraint">Mission-level chance constraint<a class="headerlink" href="#mission-level-chance-constraint" title="Permanent link">&para;</a></h2>
+<p>Let the post-action violation event be</p>
+<p>[
+E_t={g_{t+1}(X_{t+1},O_t,A_t)&gt;0}.
+]</p>
+<p>For mission budget (\alpha\in(0,1)), require</p>
+<p>[
+\mathbb P^\pi!\left(\bigcup_{t=0}^{T-1}E_t\right)\le\alpha.
+]</p>
+<p>The current predictor exposes only one-step marginal risk, so the first
+production-capable guarantee uses a conditional risk allocation. Choose
+non-negative allocations (\beta_0,\ldots,\beta_{T-1}) such that</p>
+<p>[
+\sum_{t=0}^{T-1}\beta_t\le\alpha.
+]</p>
+<p>For every reachable safe history, require the selected decision to satisfy</p>
+<p>[
+\overline p_t(Z_t,u)
+\ge
+\mathbb P(E_t\mid\mathcal I_t,E_0^c,\ldots,E_{t-1}^c,u),
+\qquad
+\overline p_t(Z_t,u)\le\beta_t,
+]</p>
+<p>where (\overline p_t) is a valid upper bound, not an unqualified point
+estimate.</p>
+<p>Thus the Bellman recursion uses</p>
+<p>[
+\mathcal U_{\mathrm{safe}}(Z_t)
+={u\in\mathcal U(Z_t):\overline p_t(Z_t,u)\le\beta_t}.
+]</p>
+<p>Define the disjoint first-violation events</p>
+<p>[
+F_t=E_t\cap E_0^c\cap\cdots\cap E_{t-1}^c.
+]</p>
+<p>For a fixed allocation schedule, the tower property and the pathwise
+conditional bound give</p>
+<p>[
+\begin{aligned}
+\mathbb P(F_t)
+&amp;=\mathbb E!\left[
+  \mathbf 1_{E_0^c\cap\cdots\cap E_{t-1}^c}
+  \mathbb P(E_t\mid\mathcal I_t,E_0^c,\ldots,E_{t-1}^c,U_t)
+\right]\
+&amp;\le
+\mathbb E!\left[
+  \mathbf 1_{E_0^c\cap\cdots\cap E_{t-1}^c}\,\beta_t
+\right]
+\le\beta_t.
+\end{aligned}
+]</p>
+<p>Consequently,</p>
+<p>[
+\mathbb P!\left(\bigcup_t E_t\right)
+= \sum_t\mathbb P(F_t)
+\le \sum_t\beta_t
+\le\alpha.
+]</p>
+<p>No independence assumption is required.</p>
+<p>This theorem applies to the executed policy, not merely the nominal optimizer.
+If an emergency action violates its allocation, the run is explicitly outside
+the guaranteed set, as required by the infeasibility semantics above.</p>
+<p>The reference implementation uses a fixed, preregistered allocation schedule;
+uniform (\beta_t=\alpha/T) is the neutral default. An adaptive allocation is
+out of scope for the first reference solver. A later extension must make the
+allocation a predictable decision, include remaining budget (B_t) in planner
+state, and prove that every realized allocation path preserves
+(\sum_t\beta_t\le\alpha).</p>
+<p>Receding-horizon replanning never resets the mission risk budget. Future planned
+steps use their mission allocations, while only the allocation for the executed
+step is consumed. For the fixed schedule,</p>
+<p>[
+B_0=\alpha,
+\qquad
+B_{t+1}=B_t-\beta_t,
+]</p>
+<p>so (B_t=\alpha-\sum_{k&lt;t}\beta_k\ge0). Any unused residual budget remains
+unused in this first reference design.</p>
+<h2 id="model-relative-versus-deployment-safety">Model-relative versus deployment safety<a class="headerlink" href="#model-relative-versus-deployment-safety" title="Permanent link">&para;</a></h2>
+<p>On a finite reference model, Step 5 can compute conditional risks exactly. In
+deployment, ensemble exceedance is an estimate. A model-relative guarantee uses
+that model's exact or estimated probability; a deployment guarantee requires a
+validated upper bound (\overline p_t), potentially from calibration confidence
+bounds or a declared ambiguity set.</p>
+<p>Until such an upper bound is validated, results must say “predicted chance
+constraint satisfied,” not “mission safety guaranteed.” Step 6 will preregister
+how empirical violation uncertainty is reported, but it cannot convert an
+uncalibrated point estimate into a theorem.</p>
+<h2 id="risk-is-not-an-objective-term">Risk is not an objective term<a class="headerlink" href="#risk-is-not-an-objective-term" title="Permanent link">&para;</a></h2>
+<p>For feasible decisions, optimization compares operational loss only. Predicted
+risk may be reported for audit, but neither (\sum p_t) nor <code>risk_weight * risk</code>
+appears in the objective. This prevents paying for permission to violate a hard
+constraint and avoids interpreting a sum of marginals as a probability.</p>
+<p>If the domain later needs risk-sensitive optimization within the feasible set,
+it must introduce a named coherent risk functional, such as CVaR of operational
+loss, with a separate derivation. That is not part of the first correction.</p>
+<h2 id="reference-and-approximation-roles">Reference and approximation roles<a class="headerlink" href="#reference-and-approximation-roles" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Belief-state reference:</strong> full finite-horizon Bellman recursion with
+  observation-dependent belief branches and the allocated chance constraint.</li>
+<li><strong>Full-state reference:</strong> the same recursion with current latent state
+  observed.</li>
+<li><strong>Production candidate:</strong> may use ensemble beliefs and capped lookahead, but
+  must preserve action feedback, first-action execution, composite arbitration,
+  and mission risk accounting.</li>
+<li><strong>Clairvoyant diagnostic:</strong> enumerates complete disturbance-conditioned paths
+  under its separately labeled ex-post safety rule.</li>
+</ul>
+<p>The certainty-equivalent mean-state MPC is retained only as an operational
+baseline unless its approximation error is bounded.</p>
+<h2 id="proof-and-test-obligations">Proof and test obligations<a class="headerlink" href="#proof-and-test-obligations" title="Permanent link">&para;</a></h2>
+<p>Step 5 and Step 7 must discharge the following obligations:</p>
+<ol>
+<li><strong>FixedHorizon:</strong> every non-stopping plan from remaining horizon (h) has
+   exactly (h) decisions.</li>
+<li><strong>TerminalOnce:</strong> terminal loss appears exactly once at the mission boundary;
+   any stop-entry loss is a distinct stage loss and is not repeated in the
+   stopped-state terminal value.</li>
+<li><strong>BellmanEquivalence:</strong> dynamic programming equals direct enumeration on
+   finite models.</li>
+<li><strong>HorizonOneReduction:</strong> (h=1) reduces to stage loss plus terminal loss.</li>
+<li><strong>FirstDecisionExecution:</strong> only the first option/action pair changes physical
+   and tactical state before replanning.</li>
+<li><strong>CompositeOptimality:</strong> nested implementation equals joint enumeration over
+   feasible option/action pairs.</li>
+<li><strong>RiskBudget:</strong> every selected nominal decision satisfies its conditional
+   allocation and every allocation path sums to at most (\alpha).</li>
+<li><strong>JointChanceBound:</strong> exact reference-model trajectory risk is no larger than
+   the allocated union bound.</li>
+<li><strong>EmergencyTotality:</strong> nominal infeasibility always produces a real physical
+   action and an explicit feasibility status, never an invented <code>-1</code> action.</li>
+<li><strong>ActionIdentity:</strong> scalar and vector action identities survive fallback and
+    execution without flattening or renumbering.</li>
+<li><strong>FiniteArithmetic:</strong> states, losses, probabilities, weights, and aggregates
+    reject NaN and infinity.</li>
+<li><strong>DeterministicTieBreak:</strong> exact value ties retain declared action order
+    without changing optimal value.</li>
+</ol>
+<h2 id="step-4-completion-criteria">Step 4 completion criteria<a class="headerlink" href="#step-4-completion-criteria" title="Permanent link">&para;</a></h2>
+<p>This design resolves every Step 2 ambiguity needed before reference-solver work:</p>
+<ul>
+<li>fixed horizon versus stopping;</li>
+<li>terminal-cost placement;</li>
+<li>applied fallback behavior;</li>
+<li>tactical/MPC arbitration;</li>
+<li>belief and tactical state transitions;</li>
+<li>risk as constraint rather than score;</li>
+<li>mission-level rather than reset-per-plan risk accounting;</li>
+<li>exact reference versus production approximation claims.</li>
+</ul>
+<p>Step 5 can now build the finite exhaustive solver and test the stated proof
+obligations before production interfaces are changed.</p>
+<p>The completed exact implementation and its verification mapping are documented
+in <a href="../finite-planner-reference/">Finite planner reference solver</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../corrected-belief-planner/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Corrected belief planner">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Corrected belief planner
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../finite-planner-reference/" class="md-footer__link md-footer__link--next" aria-label="Next: Finite reference solver">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Finite reference solver
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      D³ARWIN is released under the repository license.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

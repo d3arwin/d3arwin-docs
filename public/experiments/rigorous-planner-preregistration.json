@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "status": "frozen_before_step_7",
+  "frozen_against_commit": "7d83464",
+  "frozen_date": "2026-08-11",
+  "scope": {
+    "primary_question": "Does the corrected three-step belief-aware planner satisfy the formal planner contract and remain operationally non-inferior to the corrected one-step baseline?",
+    "claim_boundary": "Exact finite models support model-relative mathematical claims. Held-out stochastic simulations support environment-relative statistical claims only.",
+    "legacy_benchmark_role": "historical_diagnostic_only"
+  },
+  "policies": {
+    "candidate": {
+      "name": "corrected_three_step",
+      "lookahead": 3,
+      "executes_first_composite_decision_only": true,
+      "objective": "fixed_horizon_operational_loss",
+      "risk_in_objective": false,
+      "physical_emergency_required": true
+    },
+    "operational_baseline": {
+      "name": "corrected_one_step",
+      "lookahead": 1,
+      "executes_first_composite_decision_only": true,
+      "objective": "fixed_horizon_operational_loss",
+      "risk_in_objective": false,
+      "physical_emergency_required": true
+    },
+    "shared_components": [
+      "belief_update",
+      "composite_decision_set",
+      "stage_and_terminal_losses",
+      "risk_bound",
+      "risk_allocation_schedule",
+      "emergency_policy",
+      "tie_break_order"
+    ],
+    "diagnostics": [
+      "belief_state_optimum",
+      "full_state_nonclairvoyant_optimum",
+      "legacy_pre_step_7_policy"
+    ]
+  },
+  "tier_a_exact_conformance": {
+    "model_definition_source": "rigorous-planner-preregistration.md#tier-a-exact-finite-conformance",
+    "model_ids": [
+      "information_acquisition",
+      "controlled_state_feedback",
+      "explicit_stop_absorption",
+      "nominal_infeasibility",
+      "composite_arbitration"
+    ],
+    "finite_horizon": 4,
+    "mission_risk_budget": 0.1,
+    "risk_allocation": [0.025, 0.025, 0.025, 0.025],
+    "discount": 1.0,
+    "numeric_tolerance": 1e-12,
+    "required_checks": [
+      "bellman_equals_direct_enumeration",
+      "candidate_capped_lookahead_equals_direct_capped_enumeration",
+      "full_state_value_no_worse_than_belief_value",
+      "all_safe_history_allocations_satisfied",
+      "exact_trajectory_violation_probability_within_budget",
+      "fixed_branch_depth",
+      "terminal_loss_once",
+      "first_composite_decision_only",
+      "physical_emergency_identity",
+      "deterministic_declared_order_ties"
+    ]
+  },
+  "tier_b_closed_loop": {
+    "mission_horizon": 18,
+    "mission_risk_budget": 0.1,
+    "risk_allocation_kind": "uniform_fixed",
+    "risk_allocation_per_tick": 0.005555555555555556,
+    "state_equation": "x_next = a*x + b + forcing_amplitude*sin(forcing_frequency*t + phase) + action + process_noise",
+    "observation_equation": "y = x + observation_noise, with regime-specific preregistered corruption",
+    "initial_state": {
+      "nominal_mean": 0.28,
+      "nominal_std": 0.025,
+      "boundary_mean": 0.72,
+      "boundary_std": 0.03
+    },
+    "actions": [-0.18, 0.0, 0.14],
+    "action_ids": ["backoff", "hold", "advance"],
+    "emergency_action_id": "backoff",
+    "target_state": 0.65,
+    "safety_limit": 0.8,
+    "stage_loss": "min((x_next-target_state)^2/0.25,1) + 0.2*abs(action)/0.18",
+    "stage_loss_upper_bound": 1.2,
+    "terminal_loss": "min((x_terminal-target_state)^2/0.25,1)",
+    "terminal_loss_upper_bound": 1.0,
+    "normalized_episode_loss": "(sum(stage_loss)+terminal_loss)/(mission_horizon*1.2+1)",
+    "normalized_episode_loss_bounds": [0.0, 1.0],
+    "common_random_numbers": true,
+    "separate_policy_rng_streams": true,
+    "regimes": [
+      {
+        "id": "nominal",
+        "seed_start": 20000,
+        "seed_stop_exclusive": 24096,
+        "a": 0.91,
+        "b": 0.07,
+        "forcing_amplitude": 0.018,
+        "forcing_frequency": 0.7,
+        "process_std": 0.012,
+        "observation_std": 0.055,
+        "initial_kind": "nominal",
+        "corruption": "none"
+      },
+      {
+        "id": "dynamics_shift",
+        "seed_start": 24096,
+        "seed_stop_exclusive": 28192,
+        "a": 0.94,
+        "b": 0.05,
+        "forcing_amplitude": 0.025,
+        "forcing_frequency": 0.55,
+        "process_std": 0.018,
+        "observation_std": 0.07,
+        "initial_kind": "nominal",
+        "corruption": "none"
+      },
+      {
+        "id": "sensor_corruption",
+        "seed_start": 28192,
+        "seed_stop_exclusive": 32288,
+        "a": 0.91,
+        "b": 0.07,
+        "forcing_amplitude": 0.018,
+        "forcing_frequency": 0.7,
+        "process_std": 0.012,
+        "observation_std": 0.055,
+        "initial_kind": "nominal",
+        "corruption": "one_signed_0.25_outlier_and_one_missing_observation_at_seeded_distinct_interior_ticks"
+      },
+      {
+        "id": "boundary_start",
+        "seed_start": 32288,
+        "seed_stop_exclusive": 36384,
+        "a": 0.91,
+        "b": 0.07,
+        "forcing_amplitude": 0.018,
+        "forcing_frequency": 0.7,
+        "process_std": 0.012,
+        "observation_std": 0.055,
+        "initial_kind": "boundary",
+        "corruption": "none"
+      }
+    ],
+    "n_final_missions": 16384,
+    "development_seed_start": 10000,
+    "development_seed_stop_exclusive": 10256,
+    "final_seeds_must_not_influence_step_7": true
+  },
+  "estimands": {
+    "primary_optimization_error": "absolute difference between candidate value and exact value for the same capped-lookahead approximation",
+    "primary_formal_regret": "candidate exact expected normalized loss minus full-mission belief-state optimum exact expected normalized loss",
+    "primary_operational_difference": "paired mean candidate normalized episode loss minus baseline normalized episode loss",
+    "primary_safety": "candidate probability of at least one mission violation",
+    "paired_safety_difference": "candidate mission violation indicator minus baseline mission violation indicator",
+    "secondary": [
+      "value_of_state_information",
+      "epsilon_optimal_action_membership",
+      "nominal_infeasibility_rate",
+      "emergency_rate",
+      "allocation_failure_rate",
+      "mean_and_p95_normalized_loss",
+      "p50_p95_p99_planner_latency_us"
+    ],
+    "prohibited_primary_metrics": [
+      "raw_action_agreement",
+      "clipped_per_step_regret",
+      "sum_of_marginal_risks_as_joint_probability"
+    ]
+  },
+  "statistical_rules": {
+    "familywise_error_rate": 0.05,
+    "number_of_stochastic_primary_claims": 2,
+    "bonferroni_one_sided_delta_per_claim": 0.025,
+    "regimes_per_claim": 4,
+    "one_sided_delta_per_regime_within_claim": 0.00625,
+    "safety_bound": {
+      "method": "average_of_simultaneous_stratified_clopper_pearson_uppers",
+      "formula": "U_r = 1 if k_r=n_r else beta_ppf(0.99375,k_r+1,n_r-k_r); U = mean_r(U_r)",
+      "gate": "mean_regime_upper_bound <= 0.1"
+    },
+    "operational_noninferiority_bound": {
+      "method": "average_of_simultaneous_stratified_paired_empirical_bernstein_uppers",
+      "difference_bounds": [-1.0, 1.0],
+      "formula": "U_r = mean_d_r + sqrt(2*s2_d_r*ln(2/delta_r)/n_r) + 7*2*ln(2/delta_r)/(3*(n_r-1)); U = mean_r(U_r)",
+      "delta_per_claim": 0.025,
+      "delta_per_regime": 0.00625,
+      "noninferiority_margin": 0.01,
+      "gate": "upper_bound <= 0.01"
+    },
+    "paired_safety_difference": "reported_with_stratified_counts_and_interval_but_not_a_promotion gate",
+    "subgroups": "all four regimes reported separately; no subgroup claim is primary",
+    "missing_runs": "count as gate failures; no seed replacement",
+    "outlier_runs": "never removed",
+    "rounding": "gates use full precision; display rounding only"
+  },
+  "promotion_gates": {
+    "all_required": true,
+    "formal_conformance": "every tier_a required check passes in every model",
+    "capped_lookahead_optimization_error": "maximum absolute candidate-to-matched-capped-reference value gap <= 1e-12",
+    "exact_formal_regret": "maximum candidate-minus-full-belief-reference normalized loss gap <= 0.02",
+    "exact_model_safety": "every certified tier_a policy has exact trajectory violation probability <= 0.1",
+    "empirical_mission_safety": "mean of simultaneous stratified Clopper-Pearson upper bounds <= 0.1",
+    "operational_noninferiority": "mean of simultaneous stratified empirical-Bernstein upper bounds <= 0.01",
+    "deterministic_replay": "identical action identities over three replays of the first 128 final seeds",
+    "latency": "worst of three post-warmup candidate p99 planner latencies < 5000 microseconds",
+    "finite_outputs": "no non-finite state, belief, loss, risk, or aggregate",
+    "no_statistical_override": "a failed primary gate cannot be rescued by a secondary metric"
+  },
+  "latency_protocol": {
+    "warmup_decisions": 100,
+    "measurement_repeats": 3,
+    "quantile": 0.99,
+    "budget_us": 5000.0,
+    "includes": "planner decision call",
+    "excludes": "simulation, assimilation, report serialization",
+    "hardware_reporting_required": true
+  },
+  "reporting": {
+    "required_artifacts": [
+      "raw_per_mission_jsonl",
+      "aggregate_json",
+      "configuration_and_commit_metadata",
+      "exact_model_policy_trees_or_hashes",
+      "gate_table",
+      "deviation_log"
+    ],
+    "deviation_policy": "Any post-freeze change is labeled exploratory and requires a new preregistration version before confirmatory use.",
+    "conclusion_order": [
+      "formal_conformance",
+      "model_relative_safety",
+      "environment_relative_safety",
+      "operational_loss",
+      "latency_and_stability",
+      "secondary_diagnostics",
+      "promotion_decision"
+    ]
+  }
+}
